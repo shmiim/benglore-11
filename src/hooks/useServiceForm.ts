@@ -34,11 +34,21 @@ export function useServiceForm<T extends Record<string, string>>(initialValues: 
     if (!validate()) return;
     setLoading(true);
 
-    // Simulate saving (Supabase will be wired later)
-    await new Promise((r) => setTimeout(r, 1000));
+    await new Promise((r) => setTimeout(r, 500)); // Short delay for UX
 
     try {
-      // TODO: Save to Supabase here
+      // Format all non-empty values into a readable message
+      let message = "Hi, here are my form submission details:\n\n";
+      Object.entries(values).forEach(([key, value]) => {
+        if (value && String(value).trim() !== "") {
+          const formattedKey = key.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+          message += `*${formattedKey}*: ${value}\n`;
+        }
+      });
+      
+      const whatsappUrl = `https://wa.me/917736113111?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+
       setSuccess(true);
       setValues(initialValues);
     } catch {

@@ -34,9 +34,22 @@ const RequirementFormModal = ({ open, onClose }: Props) => {
       return;
     }
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1000));
+    await new Promise((r) => setTimeout(r, 500));
+
+    let message = "Hi, I have a requirement:\n\n";
+    Object.entries(values).forEach(([key, value]) => {
+      if (value && String(value).trim() !== "") {
+        const formattedKey = key.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+        message += `*${formattedKey}*: ${value}\n`;
+      }
+    });
+
+    const whatsappUrl = `https://wa.me/917736113111?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+
     setLoading(false);
     setSubmitted(true);
+    setValues({ name: "", phone: "", looking_for: "", option: "", budget: "", area: "" });
   };
 
   const handleClose = () => {
